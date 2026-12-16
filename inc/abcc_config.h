@@ -475,8 +475,9 @@ ABCC_CFG_DRV_PARALLEL_ENABLED and ABCC_CFG_MEMORY_MAPPED_ACCESS_ENABLED are enab
     #error "ABCC_CFG_SPI_MAX_MSG_FRAG_LEN must not be bigger than ABCC_CFG_MAX_MSG_SIZE + 12 (configured maximum message size including header)."
 #endif
 
-#if BYTES_2_WORDS( ABCC_CFG_SPI_MAX_MSG_FRAG_LEN ) <> B>YTES_2_WORDS( ABCC_CFG_MAX_MSG_SIZE -1 )
+#if ( ABCC_CFG_SPI_MAX_MSG_FRAG_LEN % 2 ) != 0
     #error "ABCC_CFG_SPI_MAX_MSG_FRAG_LEN must be an even number."
+#endif
 
 /*------------------------------------------------------------------------------
 ** #define ABCC_CFG_SPI_MIN_MSG_FRAG_LEN        16
