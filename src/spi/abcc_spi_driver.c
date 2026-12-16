@@ -745,6 +745,14 @@ void ABCC_DrvSpiInit( UINT8 bOpmode )
 
 #if ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
    spi_drv_iMsgLen = NUM_BYTES_2_WORDS( ABCC_CFG_SPI_DEFAULT_MSG_FRAG_LEN );
+   /*
+   ** The frame layout above is reset to the default message fragment size, so
+   ** the requested size has to be reset as well. Otherwise
+   ** ABCC_DrvSpiGetMsgFragSize() would report a size that is not in use, and a
+   ** stale update request could be applied later.
+   */
+   spi_drv_sSpiMsgFragSizeInfo.iMsgFragSizeReq = ABCC_CFG_SPI_DEFAULT_MSG_FRAG_LEN;
+   spi_drv_sSpiMsgFragSizeInfo.fUpdated = FALSE;
 #else
    spi_drv_iMsgLen = NUM_BYTES_2_WORDS( ABCC_CFG_SPI_MSG_FRAG_LEN );
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
@@ -912,6 +920,32 @@ ABCC_ErrorCodeType ABCC_DrvSpiNewMsgFragSize( const UINT16 iReqMsgFragSize )
       spi_drv_sSpiMsgFragSizeInfo.fUpdated = TRUE;
    }
    return( eReturn );
+}
+
+UINT16 ABCC_DrvSpiGetMsgFragSize( void )
+{
+   UINT16 iMsgFragSize;
+
+   ABCC_PORT_UseCritical();
+
+   ABCC_PORT_EnterCritical();
+   if( spi_drv_sSpiMsgFragSizeInfo.fUpdated )
+   {
+      /*
+      ** A change has been requested but is not yet used in the SPI frame.
+      */
+      iMsgFragSize = spi_drv_sSpiMsgFragSizeInfo.iMsgFragSizeReq;
+   }
+   else
+   {
+      /*
+      ** No change pending, report the size actually used in the SPI frame.
+      */
+      iMsgFragSize = NUM_WORDS_2_BYTES( spi_drv_iMsgLen );
+   }
+   ABCC_PORT_ExitCritical();
+
+   return( iMsgFragSize );
 }
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
 
