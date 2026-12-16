@@ -933,8 +933,10 @@ UINT16 ABCC_DrvSpiGetMsgFragSize( void )
    {
       /*
       ** A change has been requested but is not yet used in the SPI frame.
+      ** Round up to the nearest word boundary before returning since the SPI
+      ** frame length is in words.
       */
-      iMsgFragSize = spi_drv_sSpiMsgFragSizeInfo.iMsgFragSizeReq;
+      iMsgFragSize = NUM_WORDS_2_BYTES( NUM_BYTES_2_WORDS( spi_drv_sSpiMsgFragSizeInfo.iMsgFragSizeReq ) );
    }
    else
    {
