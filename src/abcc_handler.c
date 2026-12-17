@@ -78,6 +78,7 @@ void ( *pnABCC_DrvSetAppStatus )( ABP_AppStatusType eAppStatus );
 void ( *pnABCC_DrvSetPdSize )( const UINT16 iReadPdSize, const UINT16 iWritePdSize );
 #if ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
 ABCC_ErrorCodeType( *pnABCC_DrvNewMsgFragSize )( const UINT16 iReqMsgFragSize );
+UINT16( *pnABCC_DrvGetMsgFragSize )( void );
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
 void ( *pnABCC_DrvSetIntMask )( const UINT16 iIntMask );
 void* ( *pnABCC_DrvGetWrPdBuffer )( void );
@@ -352,6 +353,11 @@ static ABCC_ErrorCodeType ABCC_DoNothing( const UINT16 iDroppedValue )
    (void) iDroppedValue;
    return( ABCC_EC_NO_ERROR );
 }
+
+static UINT16 ABCC_ReturnZero( void )
+{
+   return( 0 );
+}
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
 
 ABCC_ErrorCodeType ABCC_StartDriver( UINT32 lMaxStartupTimeMs )
@@ -408,6 +414,7 @@ ABCC_ErrorCodeType ABCC_StartDriver( UINT32 lMaxStartupTimeMs )
       pnABCC_DrvSetPdSize          = &ABCC_DrvSerSetPdSize;
 #if ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
       pnABCC_DrvNewMsgFragSize     = &ABCC_DoNothing;
+      pnABCC_DrvGetMsgFragSize     = &ABCC_ReturnZero;
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
       pnABCC_DrvSetIntMask         = &ABCC_DrvSerSetIntMask;
       pnABCC_DrvGetWrPdBuffer      = &ABCC_DrvSerGetWrPdBuffer;
@@ -447,6 +454,7 @@ ABCC_ErrorCodeType ABCC_StartDriver( UINT32 lMaxStartupTimeMs )
       pnABCC_DrvSetPdSize          = &ABCC_DrvSpiSetPdSize;
 #if ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
       pnABCC_DrvNewMsgFragSize     = &ABCC_DrvSpiNewMsgFragSize;
+      pnABCC_DrvGetMsgFragSize     = &ABCC_DrvSpiGetMsgFragSize;
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
       pnABCC_DrvSetIntMask         = &ABCC_DrvSpiSetIntMask;
       pnABCC_DrvGetWrPdBuffer      = &ABCC_DrvSpiGetWrPdBuffer;
@@ -487,6 +495,7 @@ ABCC_ErrorCodeType ABCC_StartDriver( UINT32 lMaxStartupTimeMs )
       pnABCC_DrvSetPdSize          = &ABCC_DrvParSetPdSize;
 #if ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
       pnABCC_DrvNewMsgFragSize     = &ABCC_DoNothing;
+      pnABCC_DrvGetMsgFragSize     = &ABCC_ReturnZero;
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
       pnABCC_DrvSetIntMask         = &ABCC_DrvParSetIntMask;
       pnABCC_DrvGetWrPdBuffer      = &ABCC_DrvParGetWrPdBuffer;
@@ -858,6 +867,11 @@ ABCC_ErrorCodeType ABCC_SetMsgFragSize( const UINT16 iReqMsgFragSize )
 {
    ABCC_LOG_INFO( "New message fragment size %" PRIu16 "\n", iReqMsgFragSize );
    return( pnABCC_DrvNewMsgFragSize( iReqMsgFragSize ) );
+}
+
+UINT16 ABCC_GetMsgFragSize( void )
+{
+   return( pnABCC_DrvGetMsgFragSize() );
 }
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
 

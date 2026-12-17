@@ -463,6 +463,8 @@ ABCC_CFG_DRV_PARALLEL_ENABLED and ABCC_CFG_MEMORY_MAPPED_ACCESS_ENABLED are enab
 ** The maximum message performance can be reached when it is possible to fit a
 ** full message (ABCC_CFG_MAX_MSG_SIZE + 12 bytes for the message header) in the
 ** message fragment.
+** as the message fragment length is transmitted as number of words in the SPI
+** frame, the maximum message fragment length must be defined as an even number.
 **------------------------------------------------------------------------------
 */
 #ifndef ABCC_CFG_SPI_MAX_MSG_FRAG_LEN
@@ -471,6 +473,10 @@ ABCC_CFG_DRV_PARALLEL_ENABLED and ABCC_CFG_MEMORY_MAPPED_ACCESS_ENABLED are enab
 
 #if ABCC_CFG_SPI_MAX_MSG_FRAG_LEN > ( ABCC_CFG_MAX_MSG_SIZE + 12 )
     #error "ABCC_CFG_SPI_MAX_MSG_FRAG_LEN must not be bigger than ABCC_CFG_MAX_MSG_SIZE + 12 (configured maximum message size including header)."
+#endif
+
+#if ( ABCC_CFG_SPI_MAX_MSG_FRAG_LEN % 2 ) != 0
+    #error "ABCC_CFG_SPI_MAX_MSG_FRAG_LEN must be an even number."
 #endif
 
 /*------------------------------------------------------------------------------

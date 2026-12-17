@@ -376,6 +376,20 @@ EXTFUNC void ( *pnABCC_DrvSetPdSize )( const UINT16 iReadPdSize,
 **------------------------------------------------------------------------------
 */
 EXTFUNC ABCC_ErrorCodeType( *pnABCC_DrvNewMsgFragSize )( const UINT16 iReqMsgFragSize );
+
+/*------------------------------------------------------------------------------
+** Gets the current message fragment size (used for SPI, only).
+**------------------------------------------------------------------------------
+** Arguments:
+**       None.
+**
+** Returns:
+**       Message fragment size in bytes that is used. If a change has been
+**       requested with pnABCC_DrvNewMsgFragSize but is not yet used, the
+**       requested size. 0 if the operating mode has no message fragment size.
+**------------------------------------------------------------------------------
+*/
+EXTFUNC UINT16( *pnABCC_DrvGetMsgFragSize )( void );
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
 
 /*------------------------------------------------------------------------------

@@ -641,6 +641,26 @@ EXTFUNC void ABCC_TakeMsgBufferOwnership( ABP_MsgType* psMsg );
 **------------------------------------------------------------------------------
 */
 EXTFUNC ABCC_ErrorCodeType ABCC_SetMsgFragSize( const UINT16 iReqMsgFragSize );
+
+/*------------------------------------------------------------------------------
+** ABCC_GetMsgFragSize()
+** Gets the message fragment size (used for SPI, only). This is the size that is
+** used in the SPI frame. If a change has been requested with
+** ABCC_SetMsgFragSize() but is not yet used, the requested size is returned.
+** The SPI frame uses whole words, so an odd size is returned rounded up to the
+** next even number.
+** Can be used to restore the size after a temporary change.
+**
+** The driver has to be started, see ABCC_StartDriver().
+**------------------------------------------------------------------------------
+** Arguments:
+**       None.
+**
+** Returns:
+**       Message fragment size in bytes. 0 in operating modes other than SPI.
+**------------------------------------------------------------------------------
+*/
+EXTFUNC UINT16 ABCC_GetMsgFragSize( void );
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
 
 /*------------------------------------------------------------------------------

@@ -195,6 +195,23 @@ EXTFUNC void ABCC_DrvSpiSetPdSize( const UINT16 iReadPdSize, const UINT16 iWrite
 **------------------------------------------------------------------------------
 */
 EXTFUNC ABCC_ErrorCodeType ABCC_DrvSpiNewMsgFragSize( const UINT16 iReqMsgFragSize );
+
+/*------------------------------------------------------------------------------
+** Gets the current message fragment size.
+**------------------------------------------------------------------------------
+** Arguments:
+**    None.
+**
+** Returns:
+**    Message fragment size in bytes that is used in the SPI frame. If a change
+**    has been requested with ABCC_DrvSpiNewMsgFragSize() but is not yet used in
+**    the SPI frame, the requested size is returned.
+**    The SPI frame uses whole words, so an odd size is returned rounded up to
+**    the next even number. After the driver has been initialized it is
+**    ABCC_CFG_SPI_DEFAULT_MSG_FRAG_LEN (rounded up).
+**------------------------------------------------------------------------------
+*/
+EXTFUNC UINT16 ABCC_DrvSpiGetMsgFragSize( void );
 #endif // ABCC_CFG_SPI_DYNAMIC_MSG_FRAG_LEN
 
 /*------------------------------------------------------------------------------
